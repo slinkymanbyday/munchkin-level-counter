@@ -8,7 +8,7 @@ A simple but powerful level counter for the [Munchkin](https://www.worldofmunchk
 - Level tracking (1–10, winner badge at level 10) and strength/gear bonus per player
 - Gender tracking (matters for certain cards)
 - Six-sided dice roll
-- Combat tracking with optional helper and unlimited monsters (strength + modifier each), live win/lose/draw result
+- Combat tracking with optional helper and unlimited monsters (strength + modifier each), live win/lose result (monsters win ties)
 - State persisted in `localStorage` — no account, no server
 
 ## Run it

@@ -232,7 +232,6 @@ main {
 
 .combat-result.win { border-color: var(--win); color: var(--win); }
 .combat-result.lose { border-color: var(--danger); color: #f0a5a2; }
-.combat-result.draw { border-color: var(--accent); color: var(--accent); }
 .combat-result .detail { display: block; font-weight: 400; font-size: 0.9rem; color: var(--muted); margin-top: 0.25rem; }
 
 .site-footer {

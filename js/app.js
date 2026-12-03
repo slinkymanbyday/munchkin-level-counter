@@ -224,8 +224,8 @@ function renderMonsters() {
     totalEl.className = "monster-total";
     totalEl.textContent = "=" + total;
     if (fighter) {
-      totalEl.style.color = total < fighterTotal ? "var(--win)" : total === fighterTotal ? "var(--accent)" : "var(--danger)";
-      totalEl.title = total < fighterTotal ? "Player wins" : total === fighterTotal ? "Draw" : "Player loses";
+      totalEl.style.color = total < fighterTotal ? "var(--win)" : "var(--danger)";
+      totalEl.title = total < fighterTotal ? "Player wins" : "Player loses (monsters win ties)";
     }
 
     const del = document.createElement("button");
@@ -262,12 +262,9 @@ function renderCombatResult() {
   if (playerTotal > strongest) {
     cls = "win";
     text = "🎉 Player wins!";
-  } else if (playerTotal < strongest) {
-    cls = "lose";
-    text = "💀 Player loses…";
   } else {
-    cls = "draw";
-    text = "🤝 Draw!";
+    cls = "lose";
+    text = "💀 Player loses… (monsters win ties)";
   }
 
   const detail = `${fighter.name} ${playerPower(fighter)}` +
