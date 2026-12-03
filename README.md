@@ -5,7 +5,7 @@ A simple but powerful level counter for the [Munchkin](https://www.worldofmunchk
 ## Features
 
 - Infinite list of players with editable names
-- Level tracking (1–10, winner badge at level 10) and strength/gear bonus per player
+- Level tracking with configurable max level in Settings (10 for Munchkin, 20 for Epic Munchkin), winner badge at max, and a gear bonus per player (total strength = level + gear)
 - Gender tracking (matters for certain cards)
 - Six-sided dice roll
 - Combat tracking with optional helper and unlimited monsters (strength + modifier each), live win/lose result (monsters win ties)

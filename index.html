@@ -11,13 +11,27 @@
 <body>
   <header class="site-header">
     <h1>⚔️ Munchkin Level Counter</h1>
-    <div class="dice-box">
-      <button id="dice-btn" class="btn btn-dice" type="button">🎲 Roll die</button>
-      <div id="dice-result" class="dice-result hidden" aria-live="polite"></div>
+    <div class="header-actions">
+      <div class="dice-box">
+        <button id="dice-btn" class="btn btn-dice" type="button">🎲 Roll die</button>
+        <div id="dice-result" class="dice-result hidden" aria-live="polite"></div>
+      </div>
+      <button id="toggle-settings" class="btn" type="button">⚙️ Settings</button>
     </div>
   </header>
 
   <main>
+    <section class="card hidden" id="settings-section" aria-labelledby="settings-heading">
+      <h2 id="settings-heading">⚙️ Settings</h2>
+      <label class="field">
+        <span>Max level (first player to reach it wins)</span>
+        <select id="max-level-select">
+          <option value="10">Munchkin — win at level 10</option>
+          <option value="20">Epic Munchkin — win at level 20</option>
+        </select>
+      </label>
+    </section>
+
     <section class="card" id="players-section" aria-labelledby="players-heading">
       <div class="section-header">
         <h2 id="players-heading">Players</h2>

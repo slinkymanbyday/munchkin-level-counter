@@ -1,9 +1,9 @@
 const STORAGE_KEY = "munchkin-level-counter-v1";
-const MAX_LEVEL = 10;
 
 const defaultState = () => ({
   players: [],
   combat: { playerId: null, helperId: null, monsters: [] },
+  settings: { maxLevel: 10 },
 });
 
 const newId = () =>
@@ -19,6 +19,7 @@ function loadState() {
     state.players = Array.isArray(parsed.players) ? parsed.players : [];
     state.combat = Object.assign(state.combat, parsed.combat || {});
     if (!Array.isArray(state.combat.monsters)) state.combat.monsters = [];
+    state.settings = Object.assign(state.settings, parsed.settings || {});
     return state;
   } catch {
     return defaultState();
@@ -36,6 +37,9 @@ const $ = (sel) => document.querySelector(sel);
 const els = {
   diceBtn: $("#dice-btn"),
   diceResult: $("#dice-result"),
+  toggleSettings: $("#toggle-settings"),
+  settingsSection: $("#settings-section"),
+  maxLevelSelect: $("#max-level-select"),
   toggleAddPlayer: $("#toggle-add-player"),
   addPlayerForm: $("#add-player-form"),
   newPlayerName: $("#new-player-name"),
@@ -54,6 +58,7 @@ const els = {
 
 const playerById = (id) => state.players.find((p) => p.id === id);
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+const maxLevel = () => clamp(state.settings.maxLevel || 10, 2, 99);
 const playerPower = (p) => (p ? p.level + p.strength : 0);
 
 function renderPlayers() {
@@ -79,7 +84,7 @@ function renderPlayers() {
       renderCombatSelectors();
     });
     name.appendChild(nameInput);
-    if (p.level >= MAX_LEVEL) {
+    if (p.level >= maxLevel()) {
       const badge = document.createElement("span");
       badge.className = "winner-badge";
       badge.textContent = "🏆 Winner";
@@ -87,12 +92,12 @@ function renderPlayers() {
     }
 
     const levelStat = statBlock("Level", p.level, (delta) => {
-      p.level = clamp(p.level + delta, 1, MAX_LEVEL);
+      p.level = clamp(p.level + delta, 1, maxLevel());
       save();
       render();
     });
 
-    const strengthStat = statBlock("Strength", p.strength, (delta) => {
+    const gearStat = statBlock("Gear", p.strength, (delta) => {
       p.strength = clamp(p.strength + delta, -9, 99);
       save();
       render();
@@ -128,7 +133,7 @@ function renderPlayers() {
       render();
     });
 
-    li.append(name, levelStat, strengthStat, gender, del);
+    li.append(name, levelStat, gearStat, gender, del);
     els.playersList.appendChild(li);
   }
 }
@@ -282,11 +287,22 @@ function renderCombatResult() {
 }
 
 function render() {
+  els.maxLevelSelect.value = String(maxLevel());
   renderPlayers();
   renderCombatSelectors();
   renderMonsters();
   renderCombatResult();
 }
+
+els.toggleSettings.addEventListener("click", () => {
+  els.settingsSection.classList.toggle("hidden");
+});
+
+els.maxLevelSelect.addEventListener("change", () => {
+  state.settings.maxLevel = clamp(parseInt(els.maxLevelSelect.value, 10) || 10, 2, 99);
+  save();
+  render();
+});
 
 els.diceBtn.addEventListener("click", () => {
   const roll = 1 + Math.floor(Math.random() * 6);
